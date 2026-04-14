@@ -1,0 +1,68 @@
+# Entorno virtual Python
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Bases de datos
+*.db
+*.sqlite
+*.sqlite3
+*.pdb
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Archivos de configuración local
+.env
+.env.local
+.env.*.local
+
+# Dependencias instaladas
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Distribuciones
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Testing
+.pytest_cache/
+htmlcov/
+.coverage
+.hypothesis/
+
+# Logs
+*.log
+logs/
+
+# Node (si se usa webpack o similar)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# OS
+Thumbs.db

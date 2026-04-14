@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TecnoWeb - Plataforma de Crowdfunding Académico</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 TecnoWeb</h1>
+            <p>Plataforma de Crowdfunding para Proyectos Académicos, de Investigación e Innovación</p>
+        </header>
+
+        <nav class="navbar">
+            <ul id="navMenu">
+                <li><a href="#" data-section="inicio">Inicio</a></li>
+                <li id="nav-login"><a href="#" data-section="login">🔐 Login</a></li>
+                <li id="nav-registro"><a href="#" data-section="registro">✍️ Registro</a></li>
+                <li id="nav-proyectos" style="display: none;"><a href="#" data-section="proyectos">🚀 Proyectos</a></li>
+                <li id="nav-donaciones" style="display: none;"><a href="#" data-section="donaciones">💝 Donaciones</a></li>
+                <li id="nav-perfil" style="display: none;"><a href="#" data-section="perfil">👤 Mi Perfil</a></li>
+                <li id="nav-admin" style="display: none;"><a href="#" data-section="admin">⚙️ Administrador</a></li>
+                <li id="nav-logout" style="display: none;" class="nav-logout"><a href="#" onclick="logout(event)">🚪 Salir</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <!-- Sección de Inicio -->
+            <section id="inicio" class="section active">
+                <h2>Bienvenido a TecnoWeb</h2>
+                <div class="info-box">
+                    <p>TecnoWeb es una plataforma colaborativa donde estudiantes, investigadores e innovadores pueden:</p>
+                    <ul>
+                        <li>📚 <strong>Publicar proyectos académicos</strong> y de investigación</li>
+                        <li>💰 <strong>Recibir donaciones</strong> y apoyos económicos</li>
+                        <li>🤝 <strong>Conectar con patrocinadores</strong> interesados en su trabajo</li>
+                        <li>🎯 <strong>Monitorear el progreso</strong> de la recaudación</li>
+                    </ul>
+                    <p style="margin-top: 20px;"><strong>¿Cómo empezar?</strong></p>
+                    <ol>
+                        <li>Crea una cuenta en la sección de <strong>Registro</strong></li>
+                        <li>Inicia sesión con tu correo</li>
+                        <li>Publica tu proyecto o apoya otros proyectos</li>
+                        <li>¡Comienza a recibir apoyos de la comunidad!</li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- Sección de Login -->
+            <section id="login" class="section">
+                <div class="auth-wrapper">
+                    <div class="auth-container">
+                        <div class="auth-card">
+                            <h2>🔐 Iniciar Sesión</h2>
+                            <form id="loginForm">
+                                <div class="form-group">
+                                    <label for="emailLogin">📧 Email</label>
+                                    <input type="email" id="emailLogin" placeholder="tu@email.com" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="passwordLogin">🔒 Contraseña</label>
+                                    <input type="password" id="passwordLogin" placeholder="••••••••" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-large">Entrar a mi Cuenta</button>
+                            </form>
+                            <div class="auth-divider">o</div>
+                            <p class="auth-link">¿Aún no tienes cuenta? <a href="#" data-section="registro">Crear una nueva →</a></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de Registro -->
+            <section id="registro" class="section">
+                <h2>✍️ Crear Nueva Cuenta</h2>
+                <div class="form-container">
+                    <form id="usuarioForm">
+                        <div style="grid-column: 1 / -1;">
+                            <label for="nombreUsuario">👤 Nombre Completo</label>
+                            <input type="text" id="nombreUsuario" placeholder="Ej: Juan Pérez" required>
+                        </div>
+                        <div>
+                            <label for="emailUsuario">📧 Email</label>
+                            <input type="email" id="emailUsuario" placeholder="tu@email.com" required>
+                        </div>
+                        <div>
+                            <label for="rolUsuario">👨‍💼 Tipo de Cuenta</label>
+                            <select id="rolUsuario" required onchange="updateFormFields()">
+                                <option value="">Selecciona...</option>
+                                <option value="donador">Donador (Apoya proyectos)</option>
+                                <option value="creador">Creador (Publica proyectos)</option>
+                            </select>
+                        </div>
+                        <div style="grid-column: 1 / -1;">
+                            <label for="passwordUsuario">🔒 Contraseña</label>
+                            <input type="password" id="passwordUsuario" placeholder="••••••••" required>
+                        </div>
+                        <div>
+                            <label for="institucionUsuario">🏫 Institución (opcional)</label>
+                            <input type="text" id="institucionUsuario" placeholder="Ej: Universidad XYZ">
+                        </div>
+                        <div style="grid-column: 1 / -1;">
+                            <label for="bioUsuario">✍️ Biografía (opcional)</label>
+                            <textarea id="bioUsuario" placeholder="Cuéntanos sobre ti..."></textarea>
+                        </div>
+                        <div id="formaCuentas">
+                            <div>
+                                <label for="tipoCuentaUsuario">💳 Tipo de Cuenta Bancaria</label>
+                                <select id="tipoCuentaUsuario">
+                                    <option value="">No especificado</option>
+                                    <option value="bancaria">Cuenta Bancaria</option>
+                                    <option value="paypal">PayPal</option>
+                                    <option value="transferencia">Transferencia Bancaria</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="cuentaUsuario">💰 Número de Cuenta / Email</label>
+                                <input type="text" id="cuentaUsuario" placeholder="IBAN o datos de cuenta">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="grid-column: 1 / -1;">Crear Mi Cuenta</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Sección de Proyectos -->
+            <section id="proyectos" class="section" style="display: none;">
+                <h2>🚀 Proyectos Disponibles</h2>
+                <div class="form-container" id="formCrearProyecto">
+                    <h3>Publicar Nuevo Proyecto</h3>
+                    <form id="proyectoForm">
+                        <div style="grid-column: 1 / -1;">
+                            <label for="tituloProyecto">Título del Proyecto:</label>
+                            <input type="text" id="tituloProyecto" placeholder="Ej: Sistema de Detección de Enfermedades" required>
+                        </div>
+                        <div>
+                            <label for="categoriaProyecto">Categoría:</label>
+                            <select id="categoriaProyecto" required>
+                                <option value="">Selecciona una categoría</option>
+                                <option value="académico">Académico</option>
+                                <option value="investigación">Investigación</option>
+                                <option value="innovación">Innovación</option>
+                                <option value="startup">Startup</option>
+                                <option value="desarrollo_comunitario">Desarrollo Comunitario</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="montoObjetivoProyecto">Monto Objetivo ($):</label>
+                            <input type="number" id="montoObjetivoProyecto" placeholder="5000" step="0.01" required>
+                        </div>
+                        <div style="grid-column: 1 / -1;">
+                            <label for="descripcionProyecto">Descripción Detallada:</label>
+                            <textarea id="descripcionProyecto" placeholder="Explica qué es tu proyecto, por qué es importante y cómo usarás los fondos..." required></textarea>
+                        </div>
+                        <div style="grid-column: 1 / -1;">
+                            <label for="imagenProyecto">URL de Imagen del Proyecto:</label>
+                            <input type="url" id="imagenProyecto" placeholder="https://ejemplo.com/imagen.jpg">
+                        </div>
+                        <div>
+                            <label for="urlGithubProyecto">URL GitHub (opcional):</label>
+                            <input type="url" id="urlGithubProyecto" placeholder="https://github.com/usuario/proyecto">
+                        </div>
+                        <div>
+                            <label for="urlDocProyecto">URL Documentación (opcional):</label>
+                            <input type="url" id="urlDocProyecto" placeholder="https://docs.ejemplo.com">
+                        </div>
+                        <div>
+                            <label for="tipoCuentaProyecto">Tipo de Cuenta para Recibir Donaciones:</label>
+                            <select id="tipoCuentaProyecto" required>
+                                <option value="">Selecciona una opción</option>
+                                <option value="bancaria">Cuenta Bancaria</option>
+                                <option value="paypal">PayPal</option>
+                                <option value="transferencia">Transferencia Bancaria</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="cuentaRecepcionProyecto">Número de Cuenta / Email:</label>
+                            <input type="text" id="cuentaRecepcionProyecto" placeholder="IBAN o datos bancarios" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="grid-column: 1 / -1;">Publicar Proyecto</button>
+                    </form>
+                    <div id="solo-creadores" class="warning" style="display: none; grid-column: 1 / -1;">
+                        ℹ️ <strong>Nota:</strong> Es necesario estar registrado como "Creador de Proyectos" para publicar proyectos.
+                    </div>
+                </div>
+                <div id="proyectosList" class="list-container">
+                    <h3>Proyectos en Campaña</h3>
+                    <div id="proyectos-content" class="proyectos-grid">
+                        <p>Cargando proyectos...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de Donaciones -->
+            <section id="donaciones" class="section" style="display: none;">
+                <h2>💝 Realizar Donación</h2>
+                <div class="form-container">
+                    <h3>Apoya un Proyecto</h3>
+                    <form id="donacionForm">
+                        <div style="grid-column: 1 / -1;">
+                            <label for="proyectoIdDonacion">Selecciona el Proyecto:</label>
+                            <select id="proyectoIdDonacion" required>
+                                <option value="">Cargando proyectos...</option>
+                            </select>
+                        </div>
+                        <div id="detalleProyectoDonacion" class="info-box" style="grid-column: 1 / -1; display: none;">
+                            <p><strong>Cuenta para donar:</strong></p>
+                            <p id="cuentaPara"></p>
+                        </div>
+                        <div>
+                            <label for="montoDonacion">Monto a Donar ($):</label>
+                            <input type="number" id="montoDonacion" placeholder="Ej: 50" step="0.01" required>
+                        </div>
+                        <div style="grid-column: 1 / -1;">
+                            <label for="mensajeDonacion">Mensaje de Apoyo (opcional):</label>
+                            <textarea id="mensajeDonacion" placeholder="Comparte por qué apoyas este proyecto..."></textarea>
+                        </div>
+                        <div style="grid-column: 1 / -1;">
+                            <label for="comprobanteDonacion">URL del Comprobante de Pago:</label>
+                            <input type="url" id="comprobanteDonacion" placeholder="https://ejemplo.com/comprobante.pdf o .jpg">
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="grid-column: 1 / -1;">Realizar Donación</button>
+                    </form>
+                </div>
+                <div id="donacionesList" class="list-container">
+                    <h3>Historial de Donaciones Recientes</h3>
+                    <div id="donaciones-content" class="content-area">
+                        <p>Cargando donaciones...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de Perfil del Usuario -->
+            <section id="perfil" class="section" style="display: none;">
+                <h2>👤 Mi Perfil</h2>
+                <div id="perfilContent"></div>
+            </section>
+
+            <!-- Sección de Administrador -->
+            <section id="admin" class="section" style="display: none;">
+                <h2>⚙️ Panel de Administrador</h2>
+                <div class="admin-tabs">
+                    <button class="tab-btn active" onclick="changeAdminTab('usuarios')">👥 Usuarios</button>
+                    <button class="tab-btn" onclick="changeAdminTab('proyectos')">🚀 Proyectos</button>
+                    <button class="tab-btn" onclick="changeAdminTab('donaciones')">💝 Donaciones</button>
+                </div>
+                <div id="adminContent" class="list-container">
+                    <p>Cargando...</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 - TecnoWeb: Plataforma de Crowdfunding Académico</p>
+            <p>Conectando innovadores, investigadores y patrocinadores</p>
+        </footer>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
