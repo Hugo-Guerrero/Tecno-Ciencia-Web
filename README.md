@@ -545,9 +545,12 @@ Las contribuciones son bienvenidas. Por favor:
 4. Push a la rama (`git push origin feature/AmazingFeature`)
 5. Abre un Pull Request
 
-## Autor
+## Autores
 
-Proyecto desarrollado como parte de la asignatura "Aplicaciones Web Orientadas a Servicios"
+Hugo Emiliano Guerrero Campos
+Jose Enrique Ramirez Guerrero
+Emmanuel Yepiz Ramirez
+Brayam Rafael García Martínez
 
 ## Licencia
 
